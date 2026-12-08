@@ -1,0 +1,4 @@
+# Конфиг стенда staging-3. Активация: MISE_ENV=staging-3
+[env]
+STAND = "staging-3"
+API_URL = "https://api.staging-3.example.com"

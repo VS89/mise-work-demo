@@ -1,0 +1,70 @@
+# mise.toml — единая точка правды: тулчейн, переменные, хуки, команды проекта.
+# Установка всего сразу: mise install. Список команд: mise tasks.
+
+[tools]
+python = "3.13"      # интерпретатор проекта
+poetry = "2.2.1"     # управление зависимостями
+jq = "latest"        # разбор JSON (агент, отладка API)
+glab = "latest"      # CLI GitLab (агент, MR из терминала)
+prek = "latest"      # менеджер git-хуков, drop-in замена pre-commit (rust, быстрый)
+ruff = "latest"      # линтер/форматтер — standalone-бинарь через mise, а не пакет в venv
+allurectl = "latest" # пример установки бинаря напрямую из GitHub Releases
+
+[settings]
+# mise.lock фиксирует бинари под все платформы: mac у QA, ubuntu в CI, windows у коллег
+lockfile = true
+lockfile_platforms = ["macos-arm64", "linux-x64", "windows-x64"]
+
+[env]
+# .env виден любому процессу, запущенному в каталоге, а не только тестам
+_.file = { path = ".env", required = false }
+# venv проекта в PATH: голые python/pytest работают без poetry run.
+# bin — unix, Scripts — windows; несуществующий путь безвреден.
+_.path = [".venv/bin", ".venv/Scripts"]
+# значение по умолчанию; mise.<стенд>.toml переопределяет его (см. mise.staging-2.toml)
+STAND = "local"
+
+[hooks]
+# напоминание при входе в папку (работает в шелле с mise activate)
+enter = "mise run check-env"
+
+[tasks.setup]
+description = "Первичная настройка после клона: venv в проекте, зависимости, git-хуки"
+run = [
+    "poetry config virtualenvs.in-project true --local",
+    "poetry install",
+    "prek install --install-hooks --overwrite",
+]
+
+[tasks.check-env]
+description = "Проверка наличия .env (вызывается хуком enter)"
+run = "test -f .env || echo '⚠️  нет .env — выполни: cp .env.example .env'"
+run_windows = "if not exist .env echo WARNING: net .env - vypolni: cp .env.example .env"
+
+[tasks.lint]
+description = "Линт: ruff check + проверка форматирования"
+run = "ruff check . && ruff format --check ."
+
+[tasks.fmt]
+description = "Автоформатирование и автофикс линта"
+run = "ruff format . && ruff check --fix ."
+
+[tasks.test]
+description = "Тесты pytest"
+run = "pytest"
+
+[tasks.versions]
+description = "Версии всех инструментов — доказательство одинакового тулчейна на любой ОС"
+run = "python mise-tasks/versions.py"
+
+[tasks.stand-info]
+description = "Активный стенд и его переменные. Пример: MISE_ENV=staging-2 mise run stand-info"
+run = "python mise-tasks/stand_info.py"
+
+[tasks.hello]
+description = "Пример таски с usage-спекой: --help и автодополнение из коробки"
+usage = '''
+arg "<name>" help="Кого приветствовать" default="мир"
+flag "--shout" help="Напечатать капсом"
+'''
+run = "python mise-tasks/hello.py"

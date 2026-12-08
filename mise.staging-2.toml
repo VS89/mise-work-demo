@@ -1,0 +1,7 @@
+# Конфиг стенда staging-2. Активация через переменную окружения MISE_ENV:
+#   unix:       MISE_ENV=staging-2 mise run stand-info
+#   PowerShell: $env:MISE_ENV="staging-2"; mise run stand-info
+# Значения переопределяют [env] базового mise.toml.
+[env]
+STAND = "staging-2"
+API_URL = "https://api.staging-2.example.com"

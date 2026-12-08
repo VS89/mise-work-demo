@@ -1,0 +1,19 @@
+# Хуки ставит prek (mise run setup → prek install).
+# Версия самого prek запинена в mise.toml + mise.lock — у всех одинаковая.
+# Версии хуков запинены здесь (rev) — обновление: prek autoupdate.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-toml
+      - id: check-yaml
+  - repo: local
+    hooks:
+      # ruff берётся из PATH (его поставил mise), а не из отдельного окружения хука
+      - id: ruff
+        name: ruff (бинарь из mise)
+        language: system
+        entry: ruff check --fix
+        types: [python]
