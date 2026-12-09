@@ -49,6 +49,12 @@ cp .env.example .env
 mise run stand-info                        # GREETING: привет из .env
 ```
 
+Хук `enter` срабатывает только в интерактивном шелле с `mise activate` — и
+работает одинаково на macOS (zsh/bash) и Windows (PowerShell). В CI интерактивного
+шелла нет, поэтому хук там показан через свою же таску: шаги «Хук enter, .env нет»
+и «.env есть — молчит» в `.github/workflows/demo.yml`. Таска `check-env` умеет в
+обе ОС: у неё есть `run` (unix) и `run_windows` (cmd).
+
 ### 3. mise-tasks — отдельные скрипты
 
 Длинные скрипты живут в `mise-tasks/` (versions.py, stand_info.py, hello.py),
@@ -79,6 +85,9 @@ mise run stand-info                       # STAND: local
 MISE_ENV=staging-2 mise run stand-info    # STAND: staging-2, API_URL: ...
 # PowerShell: $env:MISE_ENV="staging-2"; mise run stand-info
 ```
+
+В CI переменная передаётся через `env:` на уровне шага — одна команда
+`mise run stand-info` для всех трёх ОС (шаги «Конфиг стенда staging-2/3» в workflow).
 
 ### 7. Виртуальное окружение python
 

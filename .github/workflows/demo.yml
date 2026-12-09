@@ -18,8 +18,24 @@ jobs:
       # ставит mise и выполняет mise install (инструменты из mise.toml + mise.lock)
       - uses: jdx/mise-action@v2
 
+      - name: Хук enter, .env нет — предупреждение (в CI нет интерактивного шелла, хук гоняем таской)
+        run: mise run check-env
+
       - name: Создать .env из примера
         run: cp .env.example .env
+
+      - name: Хук enter, .env есть — молчит
+        run: mise run check-env
+
+      - name: Конфиг стенда staging-2 (MISE_ENV)
+        env:
+          MISE_ENV: staging-2
+        run: mise run stand-info
+
+      - name: Конфиг стенда staging-3 (MISE_ENV)
+        env:
+          MISE_ENV: staging-3
+        run: mise run stand-info
 
       - run: mise run setup
       - run: mise run lint
