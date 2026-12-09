@@ -18,13 +18,13 @@ jobs:
       # ставит mise и выполняет mise install (инструменты из mise.toml + mise.lock)
       - uses: jdx/mise-action@v2
 
-      - name: Хук enter, .env нет — предупреждение (в CI нет интерактивного шелла, хук гоняем таской)
+      - name: "Хук enter, .env нет — предупреждение (в CI нет интерактивного шелла, хук гоняем таской)"
         run: mise run check-env
 
       - name: Создать .env из примера
         run: cp .env.example .env
 
-      - name: Хук enter, .env есть — молчит
+      - name: "Хук enter, .env есть — молчит"
         run: mise run check-env
 
       - name: Конфиг стенда staging-2 (MISE_ENV)
@@ -37,7 +37,38 @@ jobs:
           MISE_ENV: staging-3
         run: mise run stand-info
 
+      - name: "Локально: macOS/Linux (префикс переменной в bash)"
+        shell: bash
+        run: MISE_ENV=staging-2 mise run stand-info
+
+      - name: "Локально: Windows (PowerShell)"
+        shell: pwsh
+        run: |
+          $env:MISE_ENV = "staging-2"
+          mise run stand-info
+
+      - name: "Личный оверрайд: mise.local.toml перебивает версию из репы"
+        run: |
+          printf '[tools]\nprek = "0.4.14"\n' > mise.local.toml
+          mise install prek
+          mise ls prek
+          rm mise.local.toml
+
+      - name: Диагностика окружения
+        run: mise doctor
+
+      - name: Что устарело (mise outdated)
+        run: mise outdated
+
+      - name: "Usage-спека ругается на лишний аргумент"
+        run: |
+          if mise run hello Вася лишний 2>&1; then
+            echo "неожиданно: лишний аргумент принят"
+            exit 1
+          else
+            echo "отклонено usage-спекой — так и должно быть"
+          fi
+
       - run: mise run setup
-      - run: mise run lint
-      - run: mise run test
+      - run: mise run all
       - run: mise run versions

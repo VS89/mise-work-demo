@@ -9,6 +9,8 @@ glab = "latest"      # CLI GitLab (агент, MR из терминала)
 prek = "latest"      # менеджер git-хуков, drop-in замена pre-commit (rust, быстрый)
 ruff = "latest"      # линтер/форматтер — standalone-бинарь через mise, а не пакет в venv
 allurectl = "latest" # пример установки бинаря напрямую из GitHub Releases
+# пример другого backend'а: инструмент ставится через pipx (в свой venv), а не бинарём
+"pipx:black" = "latest"
 
 [settings]
 # mise.lock фиксирует бинари под все платформы: mac у QA, ubuntu в CI, windows у коллег
@@ -63,6 +65,10 @@ run = "python mise-tasks/versions.py"
 [tasks.stand-info]
 description = "Активный стенд и его переменные. Пример: MISE_ENV=staging-2 mise run stand-info"
 run = "python mise-tasks/stand_info.py"
+
+[tasks.all]
+description = "Всё сразу: lint и test параллельно (depends)"
+depends = ["lint", "test"]
 
 [tasks.hello]
 description = "Пример таски с usage-спекой: --help и автодополнение из коробки"

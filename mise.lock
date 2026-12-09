@@ -67,6 +67,11 @@ url = "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-windows-amd64.
 url_api = "https://api.github.com/repos/jqlang/jq/releases/assets/453012788"
 provenance = "github-attestations"
 
+[[tools."pipx:black"]]
+version = "26.10.1"
+backend = "pipx:black"
+specifiers = ["latest"]
+
 [[tools.poetry]]
 version = "2.2.1"
 backend = "vfox:jdx/vfox-poetry"

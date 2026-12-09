@@ -14,6 +14,7 @@ TOOLS = [
     ("prek", ["--version"]),
     ("ruff", ["--version"]),
     ("allurectl", ["--version"]),
+    ("black", ["--version"]),
 ]
 
 for name, args in TOOLS:

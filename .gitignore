@@ -4,3 +4,5 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 *.pyc
+# личные оверрайды разработчика (см. README, раздел «Личные оверрайды»)
+mise.local.toml
