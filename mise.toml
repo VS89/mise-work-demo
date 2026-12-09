@@ -23,6 +23,9 @@ _.file = { path = ".env", required = false }
 _.path = [".venv/bin", ".venv/Scripts"]
 # значение по умолчанию; mise.<стенд>.toml переопределяет его (см. mise.staging-2.toml)
 STAND = "local"
+# python на Windows печатает в cp1252: без этого вывод с кириллицей падает
+# с UnicodeEncodeError на windows-latest. UTF-8 mode — кроссплатформенно.
+PYTHONUTF8 = "1"
 
 [hooks]
 # напоминание при входе в папку (работает в шелле с mise activate)
