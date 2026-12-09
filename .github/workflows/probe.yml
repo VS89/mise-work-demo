@@ -1,5 +1,5 @@
 name: probe macos
-on: [workflow_dispatch]
+on: [push]
 jobs:
   probe:
     runs-on: macos-latest
