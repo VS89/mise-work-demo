@@ -61,6 +61,7 @@ jobs:
         run: mise outdated
 
       - name: "Usage-спека ругается на лишний аргумент"
+        shell: bash # bash есть на всех трёх раннерах (в т.ч. Git Bash на windows)
         run: |
           if mise run hello Вася лишний 2>&1; then
             echo "неожиданно: лишний аргумент принят"
